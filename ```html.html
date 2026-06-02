@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathe Quiz</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f4f4f4;
+        padding: 30px;
+    }
+
+    .container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    input {
+        padding: 10px;
+        width: 120px;
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+    #feedback {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧮 Mathe Quiz</h1>
+    <p>Beantworte 10 Fragen!</p>
+
+    <h2 id="frage"></h2>
+
+    <input type="number" id="antwort" placeholder="Antwort">
+
+    <br>
+
+    <button onclick="pruefen()">Antwort prüfen</button>
+
+    <p id="feedback"></p>
+
+    <p>Punkte: <span id="punkte">0</span></p>
+</div>
+
+<script>
+
+let punkte = 0;
+let frageNummer = 1;
+let anzahlFragen = 10;
+let korrekteAntwort;
+
+function neueFrage() {
+
+    const operationen = ["+", "-", "*", "÷"];
+    const op = operationen[Math.floor(Math.random() * operationen.length)];
+
+    let num1, num2;
+
+    if (op === "+") {
+        num1 = Math.floor(Math.random() * 100) + 1;
+        num2 = Math.floor(Math.random() * 100) + 1;
+        korrekteAntwort = num1 + num2;
+    }
+
+    else if (op === "-") {
+        num1 = Math.floor(Math.random() * 100) + 1;
+        num2 = Math.floor(Math.random() * num1) + 1;
+        korrekteAntwort = num1 - num2;
+    }
+
+    else if (op === "*") {
+        num1 = Math.floor(Math.random() * 12) + 1;
+        num2 = Math.floor(Math.random() * 12) + 1;
+        korrekteAntwort = num1 * num2;
+    }
+
+    else {
+        num2 = Math.floor(Math.random() * 12) + 1;
+        korrekteAntwort = Math.floor(Math.random() * 12) + 1;
+        num1 = num2 * korrekteAntwort;
+    }
+
+    document.getElementById("frage").textContent =
+        `Frage ${frageNummer}: Was ist ${num1} ${op} ${num2}?`;
+
+    document.getElementById("antwort").value = "";
+}
+
+function pruefen() {
+
+    let antwort =
+        Number(document.getElementById("antwort").value);
+
+    if (antwort === korrekteAntwort) {
+        document.getElementById("feedback").textContent =
+            "✅ Richtig!";
+        punkte++;
+    } else {
+        document.getElementById("feedback").textContent =
+            `❌ Falsch! Richtige Antwort: ${korrekteAntwort}`;
+    }
+
+    document.getElementById("punkte").textContent = punkte;
+
+    frageNummer++;
+
+    if (frageNummer > anzahlFragen) {
+        endeQuiz();
+    } else {
+        setTimeout(neueFrage, 1000);
+    }
+}
+
+function endeQuiz() {
+
+    let bewertung = "";
+
+    if (punkte === 10) {
+        bewertung = "Perfekt! Du bist ein Mathe-Genie!";
+    } else if (punkte >= 7) {
+        bewertung = "Sehr gut gemacht!";
+    } else if (punkte >= 4) {
+        bewertung = "Ziemlich gut!";
+    } else {
+        bewertung = "Weiter üben!";
+    }
+
+    document.querySelector(".container").innerHTML = `
+        <h1>🎉 Quiz beendet!</h1>
+        <h2>${punkte}/${anzahlFragen} Punkte</h2>
+        <p>${bewertung}</p>
+    `;
+}
+
+neueFrage();
+
+</script>
+
+</body>
+</html>
+```
